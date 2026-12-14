@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Setlist — Gestor de Playlists</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+
+  <header class="bg-indigo-700 text-white py-5 px-6 shadow-md mb-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight">🎵 Mi Setlist</h1>
+        <p class="text-xs text-indigo-200">Busca en iTunes y arma tus playlists persistentes</p>
+      </div>
+      <span class="text-xs bg-indigo-800 px-3 py-1 rounded-full">Sprint 1 · ESM Vanilla JS</span>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <!-- Alerta de recuperación ante datos corruptos (HU-4) -->
+    <div id="alerta-corrupto" class="hidden mb-4 p-4 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-4">
+      <p class="text-sm text-amber-800">⚠️ Se detectaron datos dañados en el navegador. Se cargó una sesión limpia.</p>
+      <button id="btn-reset-corrupto" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700">
+        Empezar de cero
+      </button>
+    </div>
+
+    <!-- Notificaciones toast -->
+    <div id="feedback-toast" class="hidden"></div>
+
+    <div class="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+      
+      <!-- Columna Izquierda: Buscador iTunes (HU-1) -->
+      <section class="grid gap-4 content-start">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="font-bold text-slate-800 mb-3">🔍 Buscar canciones en iTunes</h2>
+          <form id="form-busqueda" class="flex gap-2">
+            <input
+              id="input-busqueda"
+              type="text"
+              placeholder="Ej. Soda Stereo, Daft Punk, Cerati..."
+              class="flex-1 p-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-lg text-sm transition">
+              Buscar
+            </button>
+          </form>
+        </div>
+
+        <div id="estado-busqueda"></div>
+        <ul id="resultados-busqueda" class="grid gap-2.5"></ul>
+      </section>
+
+      <!-- Columna Derecha: Playlists y Contenido (HU-2, HU-3, HU-4) -->
+      <section class="grid gap-4 content-start">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <h2 class="font-bold text-slate-800 mb-3">➕ Nueva Playlist</h2>
+          <form id="form-playlist" class="flex gap-2">
+            <input
+              id="input-nombre-playlist"
+              type="text"
+              placeholder="Ej. Road trip, Ensayo sábado..."
+              class="flex-1 p-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-lg text-sm transition">
+              Crear
+            </button>
+          </form>
+
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Mis Playlists</h3>
+            <ul id="lista-playlists" class="grid gap-2 sm:grid-cols-2"></ul>
+          </div>
+        </div>
+
+        <!-- Vista de la playlist seleccionada -->
+        <div id="detalle-playlist"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
