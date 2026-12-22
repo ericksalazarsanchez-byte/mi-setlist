@@ -1,5 +1,14 @@
 export class Cancion {
-  constructor({ trackId, trackName, artistName, artworkUrl100, trackTimeMillis, primaryGenreName, agregadaEl = null }) {
+  constructor({
+    trackId,
+    trackName,
+    artistName,
+    artworkUrl100,
+    trackTimeMillis,
+    primaryGenreName,
+    agregadaEl = null,
+    favorita = false
+  }) {
     this.trackId = trackId;
     this.trackName = trackName;
     this.artistName = artistName;
@@ -7,6 +16,7 @@ export class Cancion {
     this.trackTimeMillis = trackTimeMillis || 0;
     this.primaryGenreName = primaryGenreName || 'Sin género';
     this.agregadaEl = agregadaEl ? new Date(agregadaEl) : new Date();
+    this.favorita = Boolean(favorita);
   }
 
   obtenerDuracionFormateada() {
