@@ -6,11 +6,13 @@
 - **HU-3:** Agregar canciones a una playlist y ver su contenido + duración total.
 - **HU-4:** Persistir playlists en `localStorage` con `try/catch` y rehidratación de fechas.
 
-## Sprint 2 (Clase 19) — Meta: Eliminar con modal propio, estadísticas, ordenamiento, auditoría con IA y HUs propias.
+## Sprint 2 (Clase 19) — Meta: Eliminar con modal propio, estadísticas, ordenamiento, auditoría con IA y 2 HUs propias.
+- **Estado:** Plan confirmado y completado (auditoría sin hallazgos críticos pendientes).
 - **HU-5:** Quitar canciones y eliminar playlists con modal de confirmación propio.
 - **HU-6:** Panel de estadísticas (género más frecuente y artista más repetido).
 - **HU-7:** Ordenamiento inmutable de canciones por fecha y alfabético.
-- **HU-8:** Canciones favoritas y exportación del setlist para WhatsApp.
+- **HU-8 (Propia 1):** Marcar canciones favoritas y filtrar por "Solo favoritas".
+- **HU-9 (Propia 2):** Exportación del setlist formateado para WhatsApp.
 
 ## Dependencias detectadas
 - Para **HU-3** (agregar canciones) necesito antes **HU-1** (búsqueda en API) y **HU-2** (crear playlist), porque sin resultados de API ni playlist destino no hay qué asociar.

@@ -55,8 +55,14 @@
 - **Criterios de aceptación:**
   - Selector para ordenar por más recientes, más antiguas o alfabético (`A-Z`) clonando el array con `[...canciones]` antes de `.sort()`.
 
-### HU-8: Marcar canciones favoritas y exportar setlist (HU Propia)
-> "Como usuario, quiero marcar canciones favoritas dentro de mi playlist y copiar el setlist formateado para compartirlo por WhatsApp."
+  ### HU-8 (HU Propia 1): Marcar canciones favoritas y filtrar por favoritas
+> "Como usuario, quiero marcar canciones favoritas dentro de mi playlist y activar un filtro de 'Solo favoritas', para encontrar rápido los temas que más me gustan."
 - **Criterios de aceptación:**
-  - Botón de favorito (`⭐`) persistido en cada canción de la playlist.
-  - Botón para copiar la lista de canciones con duración total al portapapeles.
+  - Cada canción dentro de la playlist muestra un botón de estrella (`☆` / `⭐`) que alterna su estado `favorita` de forma inmutable y se persiste en `localStorage`.
+  - Un botón/checkbox de filtro permite ver únicamente las canciones favoritas de la playlist activa, combinándose con el ordenamiento.
+
+### HU-9 (HU Propia 2): Exportar Setlist formateado para WhatsApp
+> "Como usuario, quiero copiar el setlist completo de mi playlist en texto formateado, para compartirlo fácilmente por WhatsApp."
+- **Criterios de aceptación:**
+  - Un botón **"Copiar para WhatsApp"** genera un texto limpio con el nombre de la playlist, lista numerada de canciones (título, artista, duración) y duración total acumulada.
+  - Copia el texto al portapapeles y muestra un aviso visual de confirmación.
